@@ -1,4 +1,4 @@
-/* main.c — чтение команд avlset из stdin и вывод ответов в stdout.
+/* main.c - чтение команд avlset из stdin и вывод ответов в stdout.
  * Уровень 4: INSERT, DELETE, EXISTS, NEXT, PREV. */
 
 #include "avlset.h"
