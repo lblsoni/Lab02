@@ -1,6 +1,5 @@
-/* avlset.c — упорядоченное множество целых чисел на бинарном дереве поиска.
- * Уровень 4/10: BST без балансировки. Слева ключи меньше, справа — больше.
- * Сложность операций O(h), где h — высота дерева. */
+/* avlset.c - упорядоченное множество целых чисел на бинарном дереве поиска.
+ * Уровень 4/10. Дерево - слева ключи меньше, справа - больше. */
 
 #include "avlset.h"
 #include <stdlib.h>
@@ -12,10 +11,10 @@ struct Node {
 };
 
 struct AvlSet {
-    struct Node *root;   /* NULL — множество пустое */
+    struct Node *root;   /* NULL множество пустое */
 };
 
-/* Создать узел-лист. */
+/* Создание узел-листа */
 static struct Node *node_create(int32_t key) {
     struct Node *node = malloc(sizeof(*node));
     if (node == NULL) {
@@ -27,7 +26,7 @@ static struct Node *node_create(int32_t key) {
     return node;
 }
 
-/* Освободить поддерево: сначала дети, потом сам узел. */
+/* Освободить поддерево: сначала дети, потом сам узел */
 static void node_free_all(struct Node *node) {
     if (node == NULL) {
         return;
@@ -57,7 +56,7 @@ void avlset_destroy(AvlSet *set) {
     free(set);
 }
 
-/* Вставка: спуск от корня, дубликаты игнорируются. */
+/* Вставка: спуск от корня, дубликаты игнорируются */
 void avlset_insert(AvlSet *set, int32_t key) {
     if (set == NULL) {
         return;
@@ -89,7 +88,7 @@ void avlset_insert(AvlSet *set, int32_t key) {
 }
 
 /* Удаление: лист или один ребёнок — заменяем ребёнком;
- * два ребёнка — копируем ключ преемника и удаляем преемника. */
+ * два ребёнка: копируем ключ преемника и удаляем преемника */
 void avlset_delete(AvlSet *set, int32_t key) {
     if (set == NULL) {
         return;
@@ -107,7 +106,7 @@ void avlset_delete(AvlSet *set, int32_t key) {
     }
 
     if (cur->left == NULL || cur->right == NULL) {
-        /* Не больше одного ребёнка. */
+        /* Не больше одного ребёнка */
         struct Node *child = (cur->left != NULL) ? cur->left : cur->right;
 
         if (parent == NULL) {
@@ -119,7 +118,7 @@ void avlset_delete(AvlSet *set, int32_t key) {
         }
         free(cur);
     } else {
-        /* Два ребёнка: ищем минимум в правом поддереве (преемник). */
+        /* Два ребёнка: ищем минимум в правом поддереве */
         struct Node *succ_parent = cur;
         struct Node *succ = cur->right;
 
@@ -139,7 +138,7 @@ void avlset_delete(AvlSet *set, int32_t key) {
     }
 }
 
-/* Проверка наличия ключа. */
+/* Проверка наличия ключа */
 bool avlset_exists(const AvlSet *set, int32_t key) {
     if (set == NULL) {
         return false;
@@ -155,7 +154,7 @@ bool avlset_exists(const AvlSet *set, int32_t key) {
     return false;
 }
 
-/* Следующий элемент: минимальный ключ, строго больший key. */
+/* Следующий элемент: минимальный ключ, строго больший key */
 bool avlset_next(const AvlSet *set, int32_t key, int32_t *result) {
     if (set == NULL) {
         return false;
@@ -181,7 +180,7 @@ bool avlset_next(const AvlSet *set, int32_t key, int32_t *result) {
     return found;
 }
 
-/* Предыдущий элемент: максимальный ключ, строго меньший key. */
+/* Предыдущий элемент: максимальный ключ, строго меньший key */
 bool avlset_prev(const AvlSet *set, int32_t key, int32_t *result) {
     if (set == NULL) {
         return false;
@@ -207,7 +206,7 @@ bool avlset_prev(const AvlSet *set, int32_t key, int32_t *result) {
     return found;
 }
 
-/* Команды уровней 8–10: не реализованы - это заглушки */
+/* Команды уровней 8–10 не реализованы, это заглушки */
 bool avlset_kth(const AvlSet *set, uint32_t k, int32_t *result) {
     (void)set;
     (void)k;
